@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TraceLens</title>
+<h1>TraceLens (demo)</h1>
+<p>Sample data. Try ID: P001</p>
+<input id="pid" placeholder="Product ID">
+<button onclick="track()">Track</button>
+<ol id="out"></ol>
+<script>
+const data = {
+  P001: ["Raw material: Farm", "Factory: Packed", "Warehouse: Stored", "Shop: Delivered"]
+};
+function track() {
+  const id = document.getElementById("pid").value.trim().toUpperCase();
+  const steps = data[id] || ["Product not found"];
+  document.getElementById("out").innerHTML =
+    steps.map(s => "<li>" + s + "</li>").join("");
+}
+</script>
